@@ -1,0 +1,62 @@
+{
+    "$schema":  "https://apify.com/schemas/v1/dataset.ide.json",
+    "actorSpecification":  1,
+    "fields":  {
+                   "$schema":  "http://json-schema.org/draft-07/schema#",
+                   "type":  "object",
+                   "properties":  {
+                                      "previous":  {
+                                                       "type":  [
+                                                                    "object",
+                                                                    "null"
+                                                                ],
+                                                       "title":  "Previous Product"
+                                                   },
+                                      "domain":  {
+                                                     "type":  "string",
+                                                     "title":  "Domain"
+                                                 },
+                                      "checkedAt":  {
+                                                        "type":  "string",
+                                                        "title":  "Checked At"
+                                                    },
+                                      "eventType":  {
+                                                        "type":  "string",
+                                                        "title":  "Event Type"
+                                                    },
+                                      "product":  {
+                                                      "type":  "object",
+                                                      "title":  "Product"
+                                                  }
+                                  }
+               },
+    "views":  {
+                  "overview":  {
+                                   "title":  "Overview",
+                                   "transformation":  {
+                                                          "fields":  [
+                                                                         "eventType",
+                                                                         "domain",
+                                                                         "checkedAt"
+                                                                     ]
+                                                      },
+                                   "display":  {
+                                                   "component":  "table",
+                                                   "properties":  {
+                                                                      "eventType":  {
+                                                                                        "format":  "text",
+                                                                                        "label":  "Event"
+                                                                                    },
+                                                                      "domain":  {
+                                                                                     "format":  "text",
+                                                                                     "label":  "Domain"
+                                                                                 },
+                                                                      "checkedAt":  {
+                                                                                        "format":  "text",
+                                                                                        "label":  "Checked At"
+                                                                                    }
+                                                                  }
+                                               }
+                               }
+              }
+}
