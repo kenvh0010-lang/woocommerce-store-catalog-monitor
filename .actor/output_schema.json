@@ -1,0 +1,17 @@
+{
+    "$schema":  "https://apify.com/schemas/v1/output.ide.json",
+    "actorOutputSchemaVersion":  1,
+    "title":  "WooCommerce Store Catalog Monitor Output",
+    "properties":  {
+                       "results":  {
+                                       "type":  "string",
+                                       "title":  "Results dataset",
+                                       "template":  "{{links.apiDefaultDatasetUrl}}/items"
+                                   },
+                       "summary":  {
+                                       "type":  "string",
+                                       "title":  "Run summary",
+                                       "template":  "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+                                   }
+                   }
+}
