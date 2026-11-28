@@ -43,6 +43,31 @@ test('WooCommerce monitor fetches public Store API, normalizes minor units, and 
     assert.equal(r2.pushed[0].eventType, 'price_drop');
     assert.equal(r2.pushed[0].product.price, 14.99);
     assert.equal(r2.pushed[0].product.inStock, false);
+
+    // Owner/free run with chargedCount === 0 and eventChargeLimitReached === false must NOT abort
+    const r3 = await runMonitor(
+      { storeUrls: ['https://woo.test'], onlyChanges: false },
+      {
+        ...deps,
+        kvs: { getValue: async () => undefined, setValue: async () => {} },
+        fetchPage: async (_u, p) => p === 1 ? { ok: true, items: [{ id: '1', sku: 'S1', name: 'A', permalink: 'https://woo.test/a', currency: 'USD', price: 10, inStock: true }, { id: '2', sku: 'S2', name: 'B', permalink: 'https://woo.test/b', currency: 'USD', price: 20, inStock: true }] } : { ok: true, items: [] },
+        pushData: async () => ({ chargedCount: 0, eventChargeLimitReached: false }),
+      }
+    );
+    assert.equal(r3.pushed.length, 2);
+
+    // PPE budget stop when eventChargeLimitReached === true
+    let count4 = 0;
+    const r4 = await runMonitor(
+      { storeUrls: ['https://woo.test'], onlyChanges: false },
+      {
+        ...deps,
+        kvs: { getValue: async () => undefined, setValue: async () => {} },
+        fetchPage: async (_u, p) => p === 1 ? { ok: true, items: [{ id: '1', sku: 'S1', name: 'A', permalink: 'https://woo.test/a', currency: 'USD', price: 10, inStock: true }, { id: '2', sku: 'S2', name: 'B', permalink: 'https://woo.test/b', currency: 'USD', price: 20, inStock: true }] } : { ok: true, items: [] },
+        pushData: async () => (++count4 > 1 ? { chargedCount: 0, eventChargeLimitReached: true } : { chargedCount: 1, eventChargeLimitReached: false }),
+      }
+    );
+    assert.equal(r4.pushed.length, 1);
   } finally {
     await new Promise((r) => srv.close(r));
   }
