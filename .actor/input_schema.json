@@ -1,26 +1,30 @@
 {
-  "title": "WooCommerce Store Catalog Monitor Input",
-  "type": "object",
-  "schemaVersion": 1,
-  "properties": {
-    "storeUrls": {
-      "title": "WooCommerce store HTTPS URLs",
-      "type": "array",
-      "description": "Public HTTPS store origins exposing /wp-json/wc/store/v1/products.",
-      "editor": "stringList"
-    },
-    "maxProductsPerStore": {
-      "title": "Max products per store",
-      "type": "integer",
-      "default": 250,
-      "minimum": 1,
-      "maximum": 2000
-    },
-    "onlyChanges": {
-      "title": "Only push new, repriced, or stock-changed items",
-      "type": "boolean",
-      "default": true
-    }
-  },
-  "required": ["storeUrls"]
+    "title":  "WooCommerce Store Catalog Monitor Input",
+    "schemaVersion":  1,
+    "required":  [
+                     "storeUrls"
+                 ],
+    "type":  "object",
+    "properties":  {
+                       "storeUrls":  {
+                                         "title":  "WooCommerce store HTTPS URLs",
+                                         "type":  "array",
+                                         "description":  "Public HTTPS store origins exposing /wp-json/wc/store/v1/products.",
+                                         "editor":  "stringList"
+                                     },
+                       "maxProductsPerStore":  {
+                                                   "title":  "Max products per store",
+                                                   "type":  "integer",
+                                                   "description":  "Maximum number of products to inspect per WooCommerce store (1 to 2000).",
+                                                   "default":  250,
+                                                   "minimum":  1,
+                                                   "maximum":  2000
+                                               },
+                       "onlyChanges":  {
+                                           "title":  "Only push new, repriced, or stock-changed items",
+                                           "type":  "boolean",
+                                           "description":  "When enabled, unchanged products since the previous run are skipped.",
+                                           "default":  true
+                                       }
+                   }
 }
