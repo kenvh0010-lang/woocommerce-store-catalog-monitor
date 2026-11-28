@@ -39,13 +39,26 @@ export function diffCatalog(prevMap, items) {
 
 async function defaultFetchPage(baseUrl, page) {
   const origin = new URL(baseUrl).origin;
-  const res = await fetch(`${origin}/wp-json/wc/store/v1/products?per_page=100&page=${page}`, {
-    headers: { accept: 'application/json', 'user-agent': 'WooCatalogMonitor/1.0' },
-    signal: AbortSignal.timeout(15000),
-  });
-  if (!res.ok) return { ok: false, error: `HTTP ${res.status}`, items: [] };
-  const json = await res.json();
-  return { ok: true, items: Array.isArray(json) ? json.map(normalizeWooProduct) : [] };
+  const trimmedBase = String(baseUrl || '').replace(/\/+$/, '');
+  const candidates = trimmedBase && trimmedBase !== origin
+    ? [`${origin}/wp-json/wc/store/v1/products?per_page=100&page=${page}`, `${trimmedBase}/wp-json/wc/store/v1/products?per_page=100&page=${page}`]
+    : [`${origin}/wp-json/wc/store/v1/products?per_page=100&page=${page}`];
+  let lastErr = 'HTTP 500';
+  for (const endpoint of candidates) {
+    const res = await fetch(endpoint, {
+      headers: { accept: 'application/json', 'user-agent': 'WooCatalogMonitor/1.0' },
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!res.ok) { lastErr = `HTTP ${res.status}`; continue; }
+    try {
+      const json = await res.json();
+      if (Array.isArray(json)) return { ok: true, items: json.map(normalizeWooProduct) };
+      lastErr = 'invalid_json_array';
+    } catch {
+      lastErr = 'invalid_json';
+    }
+  }
+  return { ok: false, error: lastErr, items: [] };
 }
 
 export async function runMonitor(rawInput, deps = {}) {
@@ -115,14 +128,17 @@ async function runCli() {
   await Actor.init();
   try {
     const input = await Actor.getInput();
-    const kvs = await Actor.openKeyValueStore('DEFAULT');
-    await runMonitor(input, {
+    const kvs = await Actor.openKeyValueStore();
+    const res = await runMonitor(input, {
       kvs,
       pushData: (item, ev) => Actor.pushData(item, ev),
       setValue: (k, v) => Actor.setValue(k, v),
     });
-  } finally {
+    Actor.log.info('Run summary', res.output);
     await Actor.exit();
+  } catch (err) {
+    Actor.log.error('Actor failed', { error: err?.message || String(err) });
+    await Actor.fail(err?.message || String(err));
   }
 }
 
