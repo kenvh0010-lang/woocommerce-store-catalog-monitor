@@ -1,0 +1,11 @@
+{
+  "actorSpecification": 1,
+  "name": "woocommerce-store-catalog-monitor",
+  "title": "WooCommerce Store Catalog Monitor",
+  "description": "Monitors public WooCommerce Store API product catalogs for new items, price drops, price increases, and stock changes.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "dockerfile": "../Dockerfile"
+}

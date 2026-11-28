@@ -1,0 +1,14 @@
+{
+  "name": "woocommerce-store-catalog-monitor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Monitor public WooCommerce Store API product feeds for price and stock changes.",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/actor.test.mjs"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  },
+  "license": "MIT"
+}

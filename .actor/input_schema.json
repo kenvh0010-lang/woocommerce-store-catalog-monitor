@@ -1,0 +1,26 @@
+{
+  "title": "WooCommerce Store Catalog Monitor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "storeUrls": {
+      "title": "WooCommerce store HTTPS URLs",
+      "type": "array",
+      "description": "Public HTTPS store origins exposing /wp-json/wc/store/v1/products.",
+      "editor": "stringList"
+    },
+    "maxProductsPerStore": {
+      "title": "Max products per store",
+      "type": "integer",
+      "default": 250,
+      "minimum": 1,
+      "maximum": 2000
+    },
+    "onlyChanges": {
+      "title": "Only push new, repriced, or stock-changed items",
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": ["storeUrls"]
+}
