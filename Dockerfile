@@ -1,7 +1,7 @@
 FROM apify/actor-node:22
 
-COPY . /opt/apify/actor
+COPY --chown=myuser:myuser package*.json ./
+RUN npm --quiet set progress=false && npm install --omit=dev --no-audit --no-fund
 
-RUN cd /opt/apify/actor && npm install --omit=dev
-
+COPY --chown=myuser:myuser . ./
 CMD ["node", "src/main.js"]
